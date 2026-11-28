@@ -69,10 +69,20 @@ class VComm():
             logger.debug('create new connection to %s',
                               self.host)
             self.tn = SimpleTelnet(self.host, self.port)
-            self.tn.read_until(b"vctrld>")
+            prompt = self.tn.read_until(b"vctrld>")
+            if b"vctrld>" not in prompt:
+                raise VCommError(
+                    f"No prompt from vcontrold at {self.host}:{self.port}"
+                )
             logger.debug("Connected successfully to %s", self.host)
         except Exception as e:
-            logger.error(e)
+            logger.error("Connection setup failed for %s:%s: %s", self.host, self.port, e)
+            try:
+                if self.tn is not None:
+                    self.tn.close()
+            except Exception:
+                pass
+            self.tn = None
             self.connected = False
         else:
             self.connected = True
@@ -94,11 +104,13 @@ class VComm():
     def __close(self):
         logger.info("disconnect from vcontrold")
         try:
-            self.tn.write(b"quit\n")
-            self.tn.close()
+            if self.tn is not None:
+                self.tn.write(b"quit\n")
+                self.tn.close()
         except Exception as e:
             logger.error(e)
         finally:
+            self.tn = None
             self.connected = False
             # TODO fix hack due to reconnection errors
             time.sleep(1)
@@ -142,6 +154,13 @@ class VComm():
                     value = None
             except Exception as e:
                 logger.error(e)
+                self.connected = False
+                try:
+                    if self.tn is not None:
+                        self.tn.close()
+                except Exception:
+                    pass
+                self.tn = None
                 attempts -= 1
                 if attempts < 0:
                     self.__cleanup()
