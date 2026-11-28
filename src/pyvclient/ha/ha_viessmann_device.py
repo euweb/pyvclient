@@ -322,7 +322,7 @@ class ViessmannDevice:
         Returns:
             Parsed value suitable for MQTT publishing
         """
-        from pyvclient.ha.ha_entities import HASensor, HABinarySensor
+        from pyvclient.ha.ha_entities import HASensor, HABinarySensor, HANumber
 
         # Convert to string and clean
         value_str = str(value).strip()
@@ -346,5 +346,12 @@ class ViessmannDevice:
         unit = getattr(entity, 'unit_of_measurement', None)
         if unit:
             value_str = value_str.replace(unit, '').strip()
+
+        if isinstance(entity, (HASensor, HANumber)):
+            try:
+                number = round(float(value_str), 2)
+                return str(int(number)) if number == int(number) else str(number)
+            except (ValueError, OverflowError):
+                return value_str
 
         return value_str

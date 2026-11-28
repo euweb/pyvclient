@@ -309,7 +309,7 @@ class EntityFactory:
                     min_value=item_cfg.get('min', -50.0),
                     max_value=item_cfg.get('max', 150.0),
                     step=item_cfg.get('step', 0.5),
-                    unit_of_measurement=item_cfg.get('unit', unit or "°C"),
+                    unit_of_measurement=item_cfg.get('unit', unit or ("°C" if is_temp else None)),
                     mode=item_cfg.get('mode', "slider"),
                     icon=item_cfg.get('icon', "mdi:thermometer" if is_temp else None)
                 )
@@ -321,7 +321,7 @@ class EntityFactory:
                     vcontrol_command=vcontrol_command,
                     state_topic=state_topic,
                     device_config=device_config,
-                    unit_of_measurement=item_cfg.get('unit', unit or "°C"),
+                    unit_of_measurement=item_cfg.get('unit', unit or ("°C" if is_temp else None)),
                     device_class=item_cfg.get('device_class', "temperature" if is_temp else None),
                     state_class=item_cfg.get('state_class', "measurement"),
                     icon=item_cfg.get('icon', "mdi:thermometer" if is_temp else None)
