@@ -16,7 +16,7 @@ VControld:
 # readonly: true = sensor only, false = controllable
 # interval: update interval in seconds
 # Optional advanced fields per property:
-#   entity_type: sensor | binary_sensor | number | select | text
+#   entity_type: sensor | binary_sensor | number | select | text | schedule
 #   unit, device_class, state_class, icon, entity_category
 #   For number: min, max, step, mode
 #   For text: max_length
@@ -179,13 +179,91 @@ Properties:
     entity_type: sensor
     icon: mdi:alert-outline
 
-  # --- Zeitprogramme (optional, falls in deiner vito.xml vorhanden) ---
-  # TimerM1:
-  #   readonly: false
-  #   interval: 3600
-  #   entity_type: text
-  #   max_length: 255
-  #   icon: mdi:clock-edit-outline
+  # --- Zeitprogramme (Format: '06:30-07:30, 19:00-22:00', '-' = aus, max. 4 Slots, Minuten in 10er-Schritten) ---
+  TimerM1Mo:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerM1Di:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerM1Mi:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerM1Do:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerM1Fr:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerM1Sa:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerM1So:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerWWMo:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerWWDi:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerWWMi:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerWWDo:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerWWFr:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerWWSa:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerWWSo:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerZirkuMo:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerZirkuDi:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerZirkuMi:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerZirkuDo:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerZirkuFr:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerZirkuSa:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
+  TimerZirkuSo:
+    readonly: false
+    interval: 1800
+    entity_type: schedule
 
 # Precision for value parsing
 # Maps vcontrold calculation format to decimal places

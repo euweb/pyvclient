@@ -7,7 +7,8 @@ import time
 from typing import Dict, List, Any
 
 from pyvclient.ha.ha_mqtt_discovery import HAMqttClient, create_device_config
-from pyvclient.ha.ha_entities import EntityFactory, HAEntity
+from pyvclient.ha.ha_entities import EntityFactory, HAEntity, HASchedule
+from pyvclient.utils import schedule
 from pyvclient.vcomm.vcomm import VComm, VCommError
 
 logger = logging.getLogger(__name__)
@@ -225,6 +226,10 @@ class ViessmannDevice:
             # Convert get command to set command (e.g., getTempA -> setTempA)
             set_command = entity.vcontrol_command.replace('get', 'set', 1)
 
+            if isinstance(entity, HASchedule):
+                self._handle_schedule_command(entity, set_command[3:], str(payload))
+                return
+
             success = self.vcomm.set_command(set_command[3:], str(payload))  # Remove 'set' prefix
 
             if success:
@@ -238,6 +243,23 @@ class ViessmannDevice:
             logger.error(f"VComm error setting {entity_name}: {e}")
         except Exception as e:
             logger.error(f"Error handling command for {entity_name}: {e}", exc_info=True)
+
+    def _handle_schedule_command(self, entity: HASchedule, reg: str, payload: str):
+        """Validate and write a switching schedule, then publish what the controller actually stores."""
+        try:
+            args = schedule.to_set_args(payload)
+        except ValueError as e:
+            logger.warning(f"Rejected schedule '{payload}' for {entity.name}: {e}")
+            args = None
+
+        if args is not None:
+            if self.vcomm.set_command(reg, args):
+                logger.info(f"Set {entity.name} to '{args}'")
+            else:
+                logger.error(f"Failed to set {entity.name} to '{args}'")
+
+        # Always publish the controller's real state so HA reverts rejected or failed input
+        self.update_properties([entity.name])
 
     def _handle_temperature_command(self, entity_name: str, payload: str):
         """Handle temperature command for climate entity."""
@@ -276,7 +298,8 @@ class ViessmannDevice:
                 if vcontrol_cmd in results:
                     raw_value = results[vcontrol_cmd]
                     if raw_value and len(raw_value) > 0:
-                        value = raw_value[0]
+                        entity = self.entities[prop_name]
+                        value = "\n".join(raw_value) if isinstance(entity, HASchedule) else raw_value[0]
                         self.update_value(prop_name, value)
                     else:
                         logger.warning(f"Empty result for {prop_name}")
@@ -326,6 +349,12 @@ class ViessmannDevice:
 
         # Convert to string and clean
         value_str = str(value).strip()
+
+        if isinstance(entity, HASchedule):
+            try:
+                return schedule.format_schedule(value_str)
+            except ValueError:
+                return value_str
 
         if isinstance(entity, HABinarySensor):
             lowered = value_str.lower()

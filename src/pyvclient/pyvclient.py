@@ -118,7 +118,8 @@ class PyVClient:
 
         for cmd in self.properties:
             detail = details.get(detail_commands[cmd])
-            raw_value = (values.get(commands[cmd]) or [''])[0]
+            lines = values.get(commands[cmd]) or ['']
+            raw_value = '\n'.join(lines) if self.properties[cmd].get('entity_type') == 'schedule' else lines[0]
             if raw_value.startswith('ERR:') or any(l.startswith('ERR:') for l in detail):
                 logger.warning("Skipping property %s: vcontrold reports '%s'", cmd, raw_value)
                 continue

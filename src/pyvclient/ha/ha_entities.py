@@ -143,6 +143,21 @@ class HAText(HAEntity):
 
 
 @dataclass
+class HASchedule(HAText):
+    """Weekday switching times as text, e.g. '06:30-07:30, 19:00-22:00' ('-' = off)."""
+    max_length: int = 60
+    icon: Optional[str] = "mdi:calendar-clock"
+
+    def get_discovery_config(self) -> Dict[str, Any]:
+        config = super().get_discovery_config()
+
+        slot = r"\d{2}:\d{2}-\d{2}:\d{2}"
+        config["pattern"] = rf"^(-|{slot}(, ?{slot}){{0,3}})$"
+
+        return config
+
+
+@dataclass
 class HAClimate(HAEntity):
     """Home Assistant climate entity (for heating circuits)."""
     temperature_command_topic: str = ""
@@ -253,6 +268,16 @@ class EntityFactory:
                 device_config=device_config,
                 options=item_cfg.get('options', []),
                 icon=item_cfg.get('icon')
+            )
+        if forced_type == 'schedule':
+            return HASchedule(
+                name=name,
+                object_id=object_id,
+                vcontrol_command=vcontrol_command,
+                state_topic=state_topic,
+                command_topic=f"{state_topic}/set",
+                device_config=device_config,
+                icon=item_cfg.get('icon', "mdi:calendar-clock")
             )
         if forced_type == 'text':
             return HAText(
