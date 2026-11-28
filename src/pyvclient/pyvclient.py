@@ -50,7 +50,7 @@ class PyVClient:
         self.config = ObjectView(config)
         self.properties = self.config.Properties
         self.precision = self.config.Precision
-        
+
         # Try to get items, but don't fail if vcontrold is not available
         try:
             self.items = self._get_items()
@@ -58,7 +58,7 @@ class PyVClient:
             logger.error(f"Failed to initialize items from vcontrold: {e}")
             logger.info("Creating stub items from config - will update when vcontrold is available")
             self.items = self._create_stub_items()
-        
+
         self.device = ViessmannDevice(
             list(self.items.values()),
             vcomm=vcomm,
@@ -70,14 +70,16 @@ class PyVClient:
         """Create stub items when vcontrold is not available."""
         items = {}
         for cmd in self.properties:
+            prop_cfg = self.properties[cmd]
             data = ObjectView({
                 'name': cmd,
                 'get_command': 'get' + cmd,
-                'settable': not self.properties[cmd]['readonly'],
+                'settable': not prop_cfg['readonly'],
                 'type': 'short',  # Default type
                 'unit': '',
                 'value': 0,
-                'raw_value': '0'
+                'raw_value': '0',
+                'config': prop_cfg,
             })
             items[cmd] = data
         return items
@@ -104,7 +106,7 @@ class PyVClient:
         values = self.vcomm.process_commands(commands.values())
         for prop in properties:
             value_raw = values.get(commands[prop])
-            self.heater.update_value(
+            self.device.update_value(
                 prop,
                 self.parse_value(value_raw[0], self.items.get(prop)))
 
@@ -121,7 +123,7 @@ class PyVClient:
         for interval, callback in callbacks.items():
             repeating_timer = RepeatingTimer(interval)
             repeating_timer.add_callback(callback)
-        
+
         logger.info(f"Setup {len(callbacks)} timers")
 
     def parse_value(self, value, item):
@@ -143,7 +145,8 @@ class PyVClient:
         data = {
             'name': command,
             'get_command': get_command,
-            'settable': not props['readonly'] or False
+            'settable': not props['readonly'] or False,
+            'config': props,
         }
 
         for line in detail:

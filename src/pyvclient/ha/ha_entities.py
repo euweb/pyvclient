@@ -23,11 +23,11 @@ class HAEntity:
     unique_id: Optional[str] = None
     icon: Optional[str] = None
     entity_category: Optional[str] = None  # "config", "diagnostic", None
-    
+
     def __post_init__(self):
         if not self.unique_id:
             self.unique_id = f"viessmann_{self.object_id}"
-    
+
     def get_discovery_config(self) -> Dict[str, Any]:
         """Get base discovery configuration common to all entities."""
         config = {
@@ -39,12 +39,12 @@ class HAEntity:
             "payload_not_available": self.payload_not_available,
             "device": self.device_config,
         }
-        
+
         if self.icon:
             config["icon"] = self.icon
         if self.entity_category:
             config["entity_category"] = self.entity_category
-            
+
         return config
 
 
@@ -54,36 +54,36 @@ class HASensor(HAEntity):
     unit_of_measurement: Optional[str] = None
     device_class: Optional[str] = None  # temperature, pressure, energy, etc.
     state_class: Optional[str] = None  # measurement, total, total_increasing
-    
+
     def get_discovery_config(self) -> Dict[str, Any]:
         config = super().get_discovery_config()
-        
+
         if self.unit_of_measurement:
             config["unit_of_measurement"] = self.unit_of_measurement
         if self.device_class:
             config["device_class"] = self.device_class
         if self.state_class:
             config["state_class"] = self.state_class
-            
+
         return config
 
 
 @dataclass
 class HABinarySensor(HAEntity):
     """Home Assistant binary sensor entity."""
-    device_class: Optional[str] = None  # running, heat, etc.
+    device_class: Optional[str] = None  # running, heat, problem, etc.
     payload_on: str = "ON"
     payload_off: str = "OFF"
-    
+
     def get_discovery_config(self) -> Dict[str, Any]:
         config = super().get_discovery_config()
-        
+
         config["payload_on"] = self.payload_on
         config["payload_off"] = self.payload_off
-        
+
         if self.device_class:
             config["device_class"] = self.device_class
-            
+
         return config
 
 
@@ -96,19 +96,19 @@ class HANumber(HAEntity):
     step: float = 1
     unit_of_measurement: Optional[str] = None
     mode: str = "auto"  # auto, box, slider
-    
+
     def get_discovery_config(self) -> Dict[str, Any]:
         config = super().get_discovery_config()
-        
+
         config["command_topic"] = self.command_topic
         config["min"] = self.min_value
         config["max"] = self.max_value
         config["step"] = self.step
         config["mode"] = self.mode
-        
+
         if self.unit_of_measurement:
             config["unit_of_measurement"] = self.unit_of_measurement
-            
+
         return config
 
 
@@ -117,13 +117,28 @@ class HASelect(HAEntity):
     """Home Assistant select entity (for enum values)."""
     command_topic: str = ""
     options: List[str] = field(default_factory=list)
-    
+
     def get_discovery_config(self) -> Dict[str, Any]:
         config = super().get_discovery_config()
-        
+
         config["command_topic"] = self.command_topic
         config["options"] = self.options
-        
+
+        return config
+
+
+@dataclass
+class HAText(HAEntity):
+    """Home Assistant text entity for editable string values."""
+    command_topic: str = ""
+    max_length: int = 255
+
+    def get_discovery_config(self) -> Dict[str, Any]:
+        config = super().get_discovery_config()
+
+        config["command_topic"] = self.command_topic
+        config["max"] = self.max_length
+
         return config
 
 
@@ -140,13 +155,13 @@ class HAClimate(HAEntity):
     max_temp: float = 30.0
     temp_step: float = 0.5
     temperature_unit: str = "C"
-    
+
     def get_discovery_config(self) -> Dict[str, Any]:
         config = super().get_discovery_config()
-        
+
         # Remove state_topic from base (climate uses specific topics)
         config.pop("state_topic", None)
-        
+
         config["temperature_command_topic"] = self.temperature_command_topic
         config["temperature_state_topic"] = self.temperature_state_topic
         config["current_temperature_topic"] = self.current_temperature_topic
@@ -155,18 +170,18 @@ class HAClimate(HAEntity):
         config["max_temp"] = self.max_temp
         config["temp_step"] = self.temp_step
         config["temperature_unit"] = self.temperature_unit
-        
+
         if self.mode_command_topic:
             config["mode_command_topic"] = self.mode_command_topic
         if self.mode_state_topic:
             config["mode_state_topic"] = self.mode_state_topic
-            
+
         return config
 
 
 class EntityFactory:
     """Factory for creating Home Assistant entities from vcontrold item configuration."""
-    
+
     @staticmethod
     def create_entity(
         item,
@@ -175,12 +190,12 @@ class EntityFactory:
     ) -> Optional[HAEntity]:
         """
         Create appropriate HA entity from vcontrold item.
-        
+
         Args:
             item: vcontrold item with type, name, value, etc.
             device_config: Shared device configuration
             base_topic: Base MQTT topic prefix
-            
+
         Returns:
             HAEntity subclass instance or None
         """
@@ -188,7 +203,69 @@ class EntityFactory:
         object_id = item.name.lower()
         vcontrol_command = item.get_command
         state_topic = f"{base_topic}/{object_id}"
-        
+        item_cfg = getattr(item, 'config', {}) or {}
+
+        forced_type = item_cfg.get('entity_type')
+        if forced_type == 'binary_sensor':
+            return HABinarySensor(
+                name=name,
+                object_id=object_id,
+                vcontrol_command=vcontrol_command,
+                state_topic=state_topic,
+                device_config=device_config,
+                device_class=item_cfg.get('device_class'),
+                icon=item_cfg.get('icon')
+            )
+        if forced_type == 'sensor':
+            return HASensor(
+                name=name,
+                object_id=object_id,
+                vcontrol_command=vcontrol_command,
+                state_topic=state_topic,
+                device_config=device_config,
+                unit_of_measurement=item_cfg.get('unit'),
+                device_class=item_cfg.get('device_class'),
+                state_class=item_cfg.get('state_class'),
+                icon=item_cfg.get('icon')
+            )
+        if forced_type == 'number':
+            return HANumber(
+                name=name,
+                object_id=object_id,
+                vcontrol_command=vcontrol_command,
+                state_topic=state_topic,
+                command_topic=f"{state_topic}/set",
+                device_config=device_config,
+                min_value=item_cfg.get('min', -50.0),
+                max_value=item_cfg.get('max', 150.0),
+                step=item_cfg.get('step', 0.5),
+                unit_of_measurement=item_cfg.get('unit'),
+                mode=item_cfg.get('mode', 'auto'),
+                icon=item_cfg.get('icon')
+            )
+        if forced_type == 'select':
+            return HASelect(
+                name=name,
+                object_id=object_id,
+                vcontrol_command=vcontrol_command,
+                state_topic=state_topic,
+                command_topic=f"{state_topic}/set",
+                device_config=device_config,
+                options=item_cfg.get('options', []),
+                icon=item_cfg.get('icon')
+            )
+        if forced_type == 'text':
+            return HAText(
+                name=name,
+                object_id=object_id,
+                vcontrol_command=vcontrol_command,
+                state_topic=state_topic,
+                command_topic=f"{state_topic}/set",
+                device_config=device_config,
+                max_length=item_cfg.get('max_length', 255),
+                icon=item_cfg.get('icon')
+            )
+
         # Map vcontrold types to HA entities
         if item.type == 'enum':
             # Enum values -> Select (if settable) or Sensor (if readonly)
@@ -212,14 +289,14 @@ class EntityFactory:
                     device_config=device_config,
                     entity_category="diagnostic"
                 )
-        
+
         elif item.type == 'short':
             # Short (float) values -> typically temperatures
             unit = getattr(item, 'unit', None)
-            
+
             # Determine if it's a temperature based on unit
             is_temp = unit in ['°C', 'C', 'K'] if unit else 'temp' in name.lower()
-            
+
             if item.settable:
                 # Settable temperature -> Number entity
                 return HANumber(
@@ -229,12 +306,12 @@ class EntityFactory:
                     state_topic=state_topic,
                     command_topic=f"{state_topic}/set",
                     device_config=device_config,
-                    min_value=-50.0,
-                    max_value=150.0,
-                    step=0.5,
-                    unit_of_measurement=unit or "°C",
-                    mode="slider",
-                    icon="mdi:thermometer" if is_temp else None
+                    min_value=item_cfg.get('min', -50.0),
+                    max_value=item_cfg.get('max', 150.0),
+                    step=item_cfg.get('step', 0.5),
+                    unit_of_measurement=item_cfg.get('unit', unit or "°C"),
+                    mode=item_cfg.get('mode', "slider"),
+                    icon=item_cfg.get('icon', "mdi:thermometer" if is_temp else None)
                 )
             else:
                 # Readonly temperature/float -> Sensor
@@ -244,25 +321,24 @@ class EntityFactory:
                     vcontrol_command=vcontrol_command,
                     state_topic=state_topic,
                     device_config=device_config,
-                    unit_of_measurement=unit or "°C",
-                    device_class="temperature" if is_temp else None,
-                    state_class="measurement",
-                    icon="mdi:thermometer" if is_temp else None
+                    unit_of_measurement=item_cfg.get('unit', unit or "°C"),
+                    device_class=item_cfg.get('device_class', "temperature" if is_temp else None),
+                    state_class=item_cfg.get('state_class', "measurement"),
+                    icon=item_cfg.get('icon', "mdi:thermometer" if is_temp else None)
                 )
-        
+
         elif item.type in ['int', 'uint', 'char', 'uchar']:
-            # Integer values -> typically counters, hours, starts
-            # char = 1-byte signed integer, uchar = 1-byte unsigned integer
-            # (e.g. heating curve slope/level, pump speed, room temperature setpoint)
+            # Integer values -> counters, statuses or percentages
             unit = getattr(item, 'unit', None)
-            
-            # Check if it's a counter/accumulator (total values)
-            # SolarLeistung should be measurement (current power), not total_increasing
+
             is_total_counter = any(x in name.lower() for x in ['stunden', 'hours', 'starts', 'count'])
-            
-            # SolarLeistung is instantaneous power, not cumulative
             is_measurement = 'leistung' in name.lower() or 'power' in name.lower()
-            
+            is_binary_status = (
+                'status' in name.lower() or
+                'stoerung' in name.lower() or
+                'stoerung' in name.lower()
+            )
+
             if item.settable:
                 return HANumber(
                     name=name,
@@ -271,29 +347,40 @@ class EntityFactory:
                     state_topic=state_topic,
                     command_topic=f"{state_topic}/set",
                     device_config=device_config,
-                    min_value=0,
-                    max_value=100000,
-                    step=1,
-                    unit_of_measurement=unit,
-                    mode="box"
+                    min_value=item_cfg.get('min', 0),
+                    max_value=item_cfg.get('max', 100000),
+                    step=item_cfg.get('step', 1),
+                    unit_of_measurement=item_cfg.get('unit', unit),
+                    mode=item_cfg.get('mode', "box")
                 )
-            else:
-                # Use measurement for instantaneous values (like power)
-                # Use total_increasing for cumulative counters (like hours, starts)
-                state_class = "measurement" if is_measurement else ("total_increasing" if is_total_counter else "measurement")
-                
-                return HASensor(
+
+            if is_binary_status:
+                return HABinarySensor(
                     name=name,
                     object_id=object_id,
                     vcontrol_command=vcontrol_command,
                     state_topic=state_topic,
                     device_config=device_config,
-                    unit_of_measurement=unit,
-                    state_class=state_class,
-                    entity_category="diagnostic",
-                    icon="mdi:counter" if is_total_counter else ("mdi:solar-power" if is_measurement else None)
+                    device_class=item_cfg.get('device_class', 'problem' if 'stoerung' in name.lower() else None),
+                    icon=item_cfg.get('icon', "mdi:alert-circle-outline" if 'stoerung' in name.lower() else "mdi:toggle-switch-outline")
                 )
-        
+
+            # Use measurement for instantaneous values (like power)
+            # Use total_increasing for cumulative counters (like hours, starts)
+            state_class = "measurement" if is_measurement else ("total_increasing" if is_total_counter else "measurement")
+
+            return HASensor(
+                name=name,
+                object_id=object_id,
+                vcontrol_command=vcontrol_command,
+                state_topic=state_topic,
+                device_config=device_config,
+                unit_of_measurement=item_cfg.get('unit', unit),
+                state_class=item_cfg.get('state_class', state_class),
+                entity_category=item_cfg.get('entity_category', "diagnostic"),
+                icon=item_cfg.get('icon', "mdi:counter" if is_total_counter else ("mdi:solar-power" if is_measurement else None))
+            )
+
         elif item.type == 'systime':
             # System time -> Sensor (diagnostic)
             return HASensor(
@@ -305,7 +392,25 @@ class EntityFactory:
                 entity_category="diagnostic",
                 icon="mdi:clock"
             )
-        
-        else:
-            logger.warning(f"Unknown item type '{item.type}' for {name}")
-            return None
+
+        if item.settable:
+            return HAText(
+                name=name,
+                object_id=object_id,
+                vcontrol_command=vcontrol_command,
+                state_topic=state_topic,
+                command_topic=f"{state_topic}/set",
+                device_config=device_config,
+                max_length=item_cfg.get('max_length', 255),
+                icon=item_cfg.get('icon')
+            )
+
+        logger.warning(f"Unknown item type '{item.type}' for {name}")
+        return HASensor(
+            name=name,
+            object_id=object_id,
+            vcontrol_command=vcontrol_command,
+            state_topic=state_topic,
+            device_config=device_config,
+            icon=item_cfg.get('icon')
+        )

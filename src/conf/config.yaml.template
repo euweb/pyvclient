@@ -12,9 +12,14 @@ VControld:
   port: 3002
 
 # Property definitions for vcontrold
-# Each property maps to a vcontrold command
+# Each property maps to a vcontrold command suffix (TempA -> getTempA)
 # readonly: true = sensor only, false = controllable
 # interval: update interval in seconds
+# Optional advanced fields per property:
+#   entity_type: sensor | binary_sensor | number | select | text
+#   unit, device_class, state_class, icon, entity_category
+#   For number: min, max, step, mode
+#   For text: max_length
 Properties:
   # --- Außentemperatur ---
   TempA:
@@ -23,6 +28,12 @@ Properties:
 
   # --- Warmwasser ---
   TempWWist:
+    readonly: true
+    interval: 300
+  TempWW1Tiefpass:
+    readonly: true
+    interval: 300
+  TempWW2Tiefpass:
     readonly: true
     interval: 300
 
@@ -50,6 +61,13 @@ Properties:
   BrennerStatus:            # Brenner an/aus (wichtig für Takt-Analyse)
     readonly: true
     interval: 60
+    entity_type: binary_sensor
+    device_class: running
+  StatusFlamme:
+    readonly: true
+    interval: 60
+    entity_type: binary_sensor
+    device_class: heat
 
   # --- Kessel ---
   TempKist:                 # Kesseltemperatur Ist
@@ -79,27 +97,40 @@ Properties:
     readonly: true
     interval: 3600
   TempRaumNorSollM1:        # Raumsolltemperatur Normalbetrieb A1
-    readonly: true
+    readonly: false
     interval: 3600
+    entity_type: number
+    min: 8
+    max: 30
+    step: 0.5
+    unit: "°C"
+
+  # --- Pumpen ---
   PumpeStatusM1:            # Heizkreispumpe A1 Status
     readonly: true
     interval: 60
+    entity_type: binary_sensor
+    device_class: running
   PumpeDrehzahlM1:          # Heizkreispumpe A1 Drehzahl
     readonly: true
     interval: 60
+    unit: "%"
 
-  # --- Interne Pumpe ---
   PumpeStatusIntern:
     readonly: true
     interval: 60
+    entity_type: binary_sensor
+    device_class: running
   PumpeDrehzahlIntern:
     readonly: true
     interval: 60
+    unit: "%"
 
-  # --- Zirkulation ---
   PumpeStatusZirku:
     readonly: true
     interval: 300
+    entity_type: binary_sensor
+    device_class: running
 
   # --- Betriebsart & System ---
   BetriebArtM1:
@@ -108,6 +139,32 @@ Properties:
   SystemTime:
     readonly: true
     interval: 300
+
+  # --- Störungen / Diagnose ---
+  SammelStoerung:
+    readonly: true
+    interval: 60
+    entity_type: binary_sensor
+    device_class: problem
+    icon: mdi:alert-circle
+  Error0:
+    readonly: true
+    interval: 300
+    entity_type: sensor
+    icon: mdi:alert-outline
+  Error1:
+    readonly: true
+    interval: 300
+    entity_type: sensor
+    icon: mdi:alert-outline
+
+  # --- Zeitprogramme (optional, falls in deiner vito.xml vorhanden) ---
+  # TimerM1:
+  #   readonly: false
+  #   interval: 3600
+  #   entity_type: text
+  #   max_length: 255
+  #   icon: mdi:clock-edit-outline
 
 # Precision for value parsing
 # Maps vcontrold calculation format to decimal places

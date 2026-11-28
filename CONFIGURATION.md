@@ -52,6 +52,10 @@ Define which Viessmann heating system properties to monitor:
 - `readonly: true` - Read-only sensor (cannot be changed via MQTT)
 - `readonly: false` - Controllable/settable value (can be changed via MQTT)
 - `interval` - Update interval in seconds
+- `entity_type` (optional) - Erzwingt den HA-Typ: `sensor`, `binary_sensor`, `number`, `select`, `text`
+- `unit`, `device_class`, `state_class`, `icon`, `entity_category` (optional)
+- Für `number`: `min`, `max`, `step`, `mode`
+- Für `text`: `max_length`
 
 **Example Properties:**
 ```yaml
