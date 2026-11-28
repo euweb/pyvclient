@@ -117,10 +117,15 @@ class PyVClient:
         values = self.vcomm.process_commands(commands.values())
 
         for cmd in self.properties:
+            detail = details.get(detail_commands[cmd])
+            raw_value = (values.get(commands[cmd]) or [''])[0]
+            if raw_value.startswith('ERR:') or any(l.startswith('ERR:') for l in detail):
+                logger.warning("Skipping property %s: vcontrold reports '%s'", cmd, raw_value)
+                continue
             items.append(self.parse_item(cmd,
                                          self.properties.get(cmd),
-                                         details.get(detail_commands[cmd]),
-                                         values.get(commands[cmd])[0]))
+                                         detail,
+                                         raw_value))
 
         return {item.name: item for item in items}
 

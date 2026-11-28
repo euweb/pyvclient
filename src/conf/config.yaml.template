@@ -30,12 +30,12 @@ Properties:
   TempWWist:
     readonly: true
     interval: 300
-  TempWW1Tiefpass:
+  TempWWsoll:
     readonly: true
-    interval: 300
-  TempWW2Tiefpass:
+    interval: 3600
+  Umschaltventil:           # Heizen / Warmwasser
     readonly: true
-    interval: 300
+    interval: 60
 
   # --- Solar ---
   TempKol:
@@ -63,11 +63,6 @@ Properties:
     interval: 60
     entity_type: binary_sensor
     device_class: running
-  StatusFlamme:
-    readonly: true
-    interval: 60
-    entity_type: binary_sensor
-    device_class: heat
 
   # --- Kessel ---
   TempKist:                 # Kesseltemperatur Ist
@@ -104,6 +99,22 @@ Properties:
     max: 30
     step: 0.5
     unit: "°C"
+  TempRaumRedSollM1:        # Raumsolltemperatur reduziert A1
+    readonly: false
+    interval: 3600
+    entity_type: number
+    min: 8
+    max: 30
+    step: 0.5
+    unit: "°C"
+  BetriebSparM1:
+    readonly: true
+    interval: 300
+    entity_type: binary_sensor
+  BetriebPartyM1:
+    readonly: true
+    interval: 300
+    entity_type: binary_sensor
 
   # --- Pumpen ---
   PumpeStatusM1:            # Heizkreispumpe A1 Status
@@ -131,6 +142,16 @@ Properties:
     interval: 300
     entity_type: binary_sensor
     device_class: running
+  PumpeStatusSp:            # Speicherladepumpe
+    readonly: true
+    interval: 60
+    entity_type: binary_sensor
+    device_class: running
+  PumpeStatusSolar:
+    readonly: true
+    interval: 60
+    entity_type: binary_sensor
+    device_class: running
 
   # --- Betriebsart & System ---
   BetriebArtM1:
@@ -141,7 +162,7 @@ Properties:
     interval: 300
 
   # --- Störungen / Diagnose ---
-  SammelStoerung:
+  StatusStoerung:           # Sammelstörung
     readonly: true
     interval: 60
     entity_type: binary_sensor
