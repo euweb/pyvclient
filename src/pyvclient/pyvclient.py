@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 rx_dict = {
     'type': re.compile(r'Type:(?P<type>.*)'),
     'enum_value': re.compile(r'Enum Bytes: (?P<value>\d+) Text: (?P<text>.*)'),
-    'unit': re.compile(r'Einheit: (?P<unit>.*)'),
+    'unit': re.compile(r'Einheit:\s*(?P<unit>.*)'),
     'calc': re.compile(r'Get-Calc: (?P<calc>.*)')
 }
 
@@ -176,6 +176,9 @@ class PyVClient:
             'get_command': get_command,
             'settable': not props['readonly'] or False,
             'config': props,
+            'type': '',
+            'unit': '',
+            'calc': None,
         }
 
         for line in detail:
