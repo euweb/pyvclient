@@ -19,6 +19,8 @@ class ViessmannDevice:
     Manages MQTT discovery, state publishing, and command handling.
     """
 
+    DISCOVERY_DOMAINS = ("sensor", "binary_sensor", "number", "select", "text")
+
     def __init__(
         self,
         items: List[Any],
@@ -109,6 +111,11 @@ class ViessmannDevice:
             try:
                 # Determine domain based on entity type
                 domain = self._get_domain_for_entity(entity)
+
+                # Retained configs from older versions would register the same unique_id twice
+                for other in self.DISCOVERY_DOMAINS:
+                    if other != domain:
+                        self.mqtt.publish(f"homeassistant/{other}/{entity.object_id}/config", "", retain=True)
 
                 # Get discovery config
                 config = entity.get_discovery_config()
@@ -336,7 +343,8 @@ class ViessmannDevice:
                 return value_str
 
         # Remove unit from value if present
-        if isinstance(entity, HASensor) and entity.unit_of_measurement:
-            value_str = value_str.replace(entity.unit_of_measurement, '').strip()
+        unit = getattr(entity, 'unit_of_measurement', None)
+        if unit:
+            value_str = value_str.replace(unit, '').strip()
 
         return value_str
