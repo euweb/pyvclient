@@ -1,0 +1,1188 @@
+<vito>
+	<devices>
+		<device ID="20CB" name="VScotHO1" protocol="P300" />
+	</devices>
+
+	<commands>
+
+		<!-- AUSSENTEMPERATUR -->
+
+		<command name='getTempA' protocmd='getaddr'>
+			<addr>0800</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Außentemperatur in °C</description>
+		</command>
+		<command name='getTempAtp' protocmd='getaddr'>
+			<addr>5525</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Außentemperatur in °C (Tiefpass)</description>
+		</command>
+		<command name='getTempAged' protocmd='getaddr'>
+			<addr>5527</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Außentemperatur in °C (gedämpft)</description>
+		</command>
+
+		<!-- WARMWASSER -->
+
+		<command name='getTempWWist' protocmd='getaddr'>
+			<addr>0804</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Warmwassertemperatur in °C</description>
+		</command>
+		<command name='getTempWWsoll' protocmd='getaddr'>
+			<addr>6300</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Lese Warmwassersolltemperatur in °C</description>
+		</command>
+		<command name='setTempWWsoll' protocmd='setaddr'>
+			<addr>6300</addr>
+			<len>2</len>
+			<unit>UTI</unit>
+			<description>Setze Warmwassersolltemperatur in °C</description>
+		</command>
+		<command name='getTempStp2' protocmd='getaddr'>
+			<addr>0814</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Warmwasser-Auslauftemperatur in °C (Tiefpass)</description>
+		</command>
+		<command name='getWWUWPNachlauf' protocmd='getaddr'>
+			<addr>6762</addr>
+			<len>2</len>
+			<unit>CO</unit>
+			<description>Lese Warmwasserpumpennachlauf</description>
+		</command>
+		<command name='setWWUWPNachlauf' protocmd='setaddr'>
+			<addr>6762</addr>
+			<len>2</len>
+			<unit>CO</unit>
+			<description>Setze Warmwasserpumpennachlauf</description>
+		</command>
+		<command name='getSpeichervorrang' protocmd='getaddr'>
+			<addr>27A2</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Lese Status Speichervorrang Heizkreis ohne	Mischer A1 bzw. mit Mischer M1</description>
+		</command>
+		<command name='setSpeichervorrang' protocmd='setaddr'>
+			<addr>27A2</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Setze Status Speichervorrang Heizkreis ohne Mischer A1 bzw. mit Mischer M1</description>
+		</command>
+		<command name='getSpeichervorrangM2' protocmd='getaddr'>
+			<addr>37A2</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Lese Status Speichervorrang Heizkreis mit Mischer M2</description>
+		</command>
+		<command name='setSpeichervorrangM2' protocmd='setaddr'>
+			<addr>37A2</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Setze Status Speichervorrang Heizkreis mit Mischer	M2</description>
+		</command>
+		<command name='getSpeichervorrangM3' protocmd='getaddr'>
+			<addr>47A2</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Lese Status Speichervorrang Heizkreis mit Mischer M3</description>
+		</command>
+  		<command name='setSpeichervorrangM3' protocmd='setaddr'>
+			<addr>47A2</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Setze Status Speichervorrang Heizkreis mit Mischer	M3</description>
+		</command>
+
+		<!-- KESSEL -->
+
+		<command name='getTempKOffset' protocmd='getaddr'>
+			<addr>6760</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Lese Temperaturoffset Kessel °C</description>
+		</command>
+		<command name='setTempKOffset' protocmd='setaddr'>
+			<addr>6760</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Setze Temperaturoffset Kessel in °C</description>
+		</command>
+		<command name='getTempKist' protocmd='getaddr'>
+			<addr>0802</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Kesseltemperatur in °C</description>
+		</command>
+		<command name='getTempAbgas' protocmd='getaddr'>
+			<addr>0808</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Abgastemperatur in °C</description>
+		</command>
+		<command name='getTempKtp' protocmd='getaddr'>
+			<addr>0810</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Kesseltemperatur in °C (Tiefpass)</description>
+		</command>
+		<command name='getTempKsoll' protocmd='getaddr'>
+			<addr>555A</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Kesselsolltemperatur in °C</description>
+		</command>
+
+		<!-- BRENNER -->
+
+		<command name='getBrennerStatus' protocmd='getaddr'>
+			<addr>55D3</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Lese Brennerstatus</description>
+		</command>
+		<command name='getBrennerStarts' protocmd='getaddr'>
+			<addr>088A</addr>
+			<len>4</len>
+			<unit>CO</unit>
+			<description>Lese Anzahl Brennerstarts</description>
+		</command>
+		<command name='setBrennerStarts' protocmd='setaddr'>
+			<addr>088A</addr>
+			<len>2</len>
+			<unit>CO</unit>
+			<description>Setze Anzahl Brennerstarts</description>
+		</command>
+		<command name='getBrennerStunden1' protocmd='getaddr'>
+			<addr>08A7</addr>
+			<len>4</len>
+			<unit>CS</unit>
+			<description>Lese Brennerstunden Stufe 1</description>
+		</command>
+		<command name='setBrennerStunden1' protocmd='setaddr'>
+			<addr>08A7</addr>
+			<len>4</len>
+			<unit>CO</unit>
+			<description>Setze Brennerstunden Stufe 1</description>
+		</command>
+		<command name='getBrennerStunden2' protocmd='getaddr'>
+			<addr>08AB</addr>
+			<len>4</len>
+			<unit>CS</unit>
+			<description>Lese Brennerstunden Stufe 2</description>
+		</command>
+		<command name='getLeistungIst' protocmd='getaddr'>
+			<addr>A38F</addr>
+			<len>2</len>
+			<unit>PR3</unit>
+			<description>Lese Anlagen-Ist-Leistung</description>
+		</command>
+		<command name='getOeldurchsatz' protocmd='getaddr'>
+			<addr>5726</addr>
+			<len>4</len>
+			<unit>CO</unit>
+			<description>Lese Öldurchsatz Brenner in dL/h</description>
+		</command>
+		<command name='setOeldurchsatz' protocmd='setaddr'>
+			<addr>5726</addr>
+			<len>4</len>
+			<unit>CO</unit>
+			<description>Setze Öldurchsatz Brenner in in dL/h</description>
+		</command>
+		<command name='getOelverbrauch' protocmd='getaddr'>
+			<addr>7574</addr>
+			<len>4</len>
+			<unit>COL</unit>
+			<description>Lese kumulieretn Ölverbrauch</description>
+		</command>
+
+		<!-- HEIZKURVEN -->
+
+		<command name='getNeigungM1' protocmd='getaddr'>
+			<addr>27D3</addr>
+			<len>1</len>
+			<unit>UN</unit>
+			<description>Lese Neigung Heizkennlinie M1</description>
+		</command>
+		<command name='setNeigungM1' protocmd='setaddr'>
+			<addr>27D3</addr>
+			<len>1</len>
+			<unit>UN</unit>
+			<description>Setze Neigung Heizkennlinie M1</description>
+		</command>
+		<command name='getNeigungM2' protocmd='getaddr'>
+			<addr>37D3</addr>
+			<len>1</len>
+			<unit>UN</unit>
+			<description>Lese Neigung Heizkennlinie M2</description>
+		</command>
+		<command name='setNeigungM2' protocmd='setaddr'>
+			<addr>37D3</addr>
+			<len>1</len>
+			<unit>UN</unit>
+			<description>Setze Neigung Heizkennlinie M2</description>
+		</command>
+		<command name='getNiveauM1' protocmd='getaddr'>
+			<addr>27D4</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Lese Niveau Heizkennlinie M1</description>
+		</command>
+		<command name='setNiveauM1' protocmd='setaddr'>
+			<addr>27D4</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Setze Niveau Heizkennlinie M1</description>
+		</command>
+		<command name='getNiveauM2' protocmd='getaddr'>
+			<addr>37D4</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Lese Niveau Heizkennlinie M2</description>
+		</command>
+		<command name='setNiveauM2' protocmd='setaddr'>
+			<addr>37D4</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Setze Niveau Heizkennlinie M2</description>
+		</command>
+
+		<!-- HEIZKREISE -->
+
+		<command name='getTempVListM1' protocmd='getaddr'>
+			<addr>2900</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Vorlauftemperatur M1 in °C</description>
+		</command>
+		<command name='getTempVListM2' protocmd='getaddr'>
+			<addr>3900</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Vorlauftemperatur M2 in °C</description>
+		</command>
+		<command name='getTempVLsollM1' protocmd='getaddr'>
+			<addr>2544</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Vorlaufsolltemperatur M1 in °C</description>
+		</command>
+		<command name='getTempVLsollM2' protocmd='getaddr'>
+			<addr>3544</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Vorlaufsolltemperatur M2 in °C</description>
+		</command>
+		<command name='getTempVLsollM3' protocmd='getaddr'>
+			<addr>4544</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Vorlaufsolltemperatur M3 in °C</description>
+		</command>
+		<command name='getTempRL17A' protocmd='getaddr'>
+			<addr>0808</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Rücklauftemperatur 17A in °C</description>
+		</command>
+
+		<!-- SOLAR -->
+
+		<command name='getTempKol' protocmd='getaddr'>
+			<addr>6564</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Solar-Kollektortemperatur in °C</description>
+		</command>
+		<command name='getSolarStatusWW' protocmd='getaddr'>
+			<addr>6551</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Lese Status Solar-Nachladeunterdrückung</description>
+		</command>
+		<command name='getSolarStunden' protocmd='getaddr'>
+			<addr>6568</addr>
+			<len>2</len>
+			<unit>CO</unit>
+			<description>Lese Solar-Betriebsstunden</description>
+		</command>
+		<command name='getSolarLeistung' protocmd='getaddr'>
+			<addr>6560</addr>
+			<len>4</len>
+			<unit>CO</unit>
+			<description>Lese Solar-Gesamtleistung</description>
+		</command>
+
+		<!-- SPEICHER1 -->
+
+		<command name='getTempSpu' protocmd='getaddr'>
+			<addr>6566</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Speichertemperatur unten in °C</description>
+		</command>
+		<command name='getTempStp' protocmd='getaddr'>
+			<addr>0812</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Speichertemperatur in °C (Tiefpass)</description>
+		</command>
+
+		<!-- SOLLTEMPERATUREN -->
+
+		<command name='getTempRaumNorSollM1' protocmd='getaddr'>
+			<addr>2306</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Lese normale Raumsolltemperatur M1 in °C</description>
+		</command>
+		<command name='setTempRaumNorSollM1' protocmd='setaddr'>
+			<addr>2306</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Setze normale Raumsolltemperatur M1 in °C</description>
+		</command>
+		<command name='getTempRaumNorSollM2' protocmd='getaddr'>
+			<addr>3306</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Lese normale Raumsolltemperatur M2 in °C</description>
+		</command>
+		<command name='setTempRaumNorSollM2' protocmd='setaddr'>
+			<addr>3306</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Setze normale Raumsolltemperatur M2 in °C</description>
+		</command>
+		<command name='getTempRaumRedSollM1' protocmd='getaddr'>
+			<addr>2307</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Lese reduzierte Raumsolltemperatur M1 in °C</description>
+		</command>
+		<command name='setTempRaumRedSollM1' protocmd='setaddr'>
+			<addr>2307</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Setze reduzierte Raumsolltemperatur M1 in °C</description>
+		</command>
+		<command name='getTempRaumRedSollM2' protocmd='getaddr'>
+			<addr>3307</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Lese reduzierte Raumsolltemperatur M2 in °C</description>
+		</command>
+		<command name='setTempRaumRedSollM2' protocmd='setaddr'>
+			<addr>3307</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Setze reduzierte Raumsolltemperatur M2 in °C</description>
+		</command>
+
+		<!-- PUMPEN -->
+
+		<command name='getPumpeStatusIntern' protocmd='getaddr'>
+			<addr>7660</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Lese Status interne Pumpe</description>
+		</command>
+		<command name='getPumpeDrehzahlIntern' protocmd='getaddr'>
+			<addr>7660</addr>
+			<len>2</len>
+			<unit>PR2</unit>
+			<description>Lese Drehzahl internen Pumpe</description>
+		</command>
+		<command name='getPumpeStatusM1' protocmd='getaddr'>
+			<addr>7663</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Lese Status Pumpe M1</description>
+		</command>
+		<command name='getPumpeDrehzahlM1' protocmd='getaddr'>
+			<addr>7663</addr>
+			<len>2</len>
+			<unit>PR2</unit>
+			<description>Lese Drehzahl Pumpe M1</description>
+		</command>
+		<command name='getPumpeStatusM2' protocmd='getaddr'>
+			<addr>7665</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Lese Status Pumpe M2</description>
+		</command>
+		<command name='getPumpeDrehzahlM2' protocmd='getaddr'>
+			<addr>7665</addr>
+			<len>2</len>
+			<unit>PR2</unit>
+			<description>Lese Drehzahl Pumpe M2</description>
+		</command>
+		<command name='getPumpeStatusSp' protocmd='getaddr'>
+			<addr>6513</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Lese Status Speicherladepumpe</description>
+		</command>
+		<command name='getPumpeStatusZirku' protocmd='getaddr'>
+			<addr>6515</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Lese Status Zirkulationspumpe</description>
+		</command>
+		<command name='getPumpeStatusSolar' protocmd='getaddr'>
+			<addr>6552</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Lese Status Solar-Umwälzpumpe</description>
+		</command>
+		<command name='getPumpeDrehzahlSolar' protocmd='getaddr'>
+			<addr>6552</addr>
+			<len>2</len>
+			<unit>PR2</unit>
+			<description>Lese Drehzahl Solar-Umwälzpumpe</description>
+		</command>
+		<command name='getPumpeStatusSolar2' protocmd='getaddr'>
+			<addr>6553</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Lese Status Solar-Umwälzpumpe 2</description>
+		</command>
+		<command name='getTempSTSSOL' protocmd='getaddr'>
+			<addr>081A</addr>
+			<len>2</len>
+			<unit>UT</unit>
+			<description>Lese Solar-Speichertemperatur in °C (Tiefpass)</description>
+		</command>
+
+		<!-- HEIZZEITEN -->
+
+		<command name='getTimerM1Mo' protocmd='getaddr'>
+			<addr>2000</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit M1 Montag</description>
+		</command>
+		<command name='getTimerM1Di' protocmd='getaddr'>
+			<addr>2008</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit M1 Dienstag</description>
+		</command>
+		<command name='getTimerM1Mi' protocmd='getaddr'>
+			<addr>2010</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit M1 MIttwoch</description>
+		</command>
+		<command name='getTimerM1Do' protocmd='getaddr'>
+			<addr>2018</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit M1 Donnerstag</description>
+		</command>
+		<command name='getTimerM1Fr' protocmd='getaddr'>
+			<addr>2020</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit M1 Freitag</description>
+		</command>
+		<command name='getTimerM1Sa' protocmd='getaddr'>
+			<addr>2028</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit M1 Samstag</description>
+		</command>
+		<command name='getTimerM1So' protocmd='getaddr'>
+			<addr>2030</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit M1 Sonntag</description>
+		</command>
+		<command name='setTimerM1Mo' protocmd='setaddr'>
+			<addr>2000</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Sete Schaltzeit M1 Montag</description>
+		</command>
+		<command name='setTimerM1Di' protocmd='setaddr'>
+			<addr>2008</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit M1 Dienstag</description>
+		</command>
+		<command name='setTimerM1Mi' protocmd='setaddr'>
+			<addr>2010</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit M1 Mittwoch</description>
+		</command>
+		<command name='setTimerM1Do' protocmd='setaddr'>
+			<addr>2018</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit M1 Donnerstag M1</description>
+		</command>
+		<command name='setTimerM1Fr' protocmd='setaddr'>
+			<addr>2020</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit M1 Freitag M1</description>
+		</command>
+		<command name='setTimerM1Sa' protocmd='setaddr'>
+			<addr>2028</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit M1 Samstag M1</description>
+		</command>
+		<command name='setTimerM1So' protocmd='setaddr'>
+			<addr>2030</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit M1 Sonntag M1</description>
+		</command>
+		<command name='getTimerM2Mo' protocmd='getaddr'>
+			<addr>3000</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit M2 Montag</description>
+		</command>
+		<command name='getTimerM2Di' protocmd='getaddr'>
+			<addr>3008</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit M2 Dienstag</description>
+		</command>
+		<command name='getTimerM2Mi' protocmd='getaddr'>
+			<addr>3010</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit M2 Mittwoch</description>
+		</command>
+		<command name='getTimerM2Do' protocmd='getaddr'>
+			<addr>3018</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit M2 Donnerstag</description>
+		</command>
+		<command name='getTimerM2Fr' protocmd='getaddr'>
+			<addr>3020</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit M2 Freitag</description>
+		</command>
+		<command name='getTimerM2Sa' protocmd='getaddr'>
+			<addr>3028</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit M2 Samstag</description>
+		</command>
+		<command name='getTimerM2So' protocmd='getaddr'>
+			<addr>3030</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit M2 Sonntag</description>
+		</command>
+		<command name='setTimerM2Mo' protocmd='setaddr'>
+			<addr>3000</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit M2 Montag</description>
+		</command>
+		<command name='setTimerM2Di' protocmd='setaddr'>
+			<addr>3008</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit M2 Dienstag</description>
+		</command>
+		<command name='setTimerM2Mi' protocmd='setaddr'>
+			<addr>3010</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit M2 Mittwoch</description>
+		</command>
+		<command name='setTimerM2Do' protocmd='setaddr'>
+			<addr>3018</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit M2 Donnerstag</description>
+		</command>
+		<command name='setTimerM2Fr' protocmd='setaddr'>
+			<addr>3020</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit M2 Freitag</description>
+		</command>
+		<command name='setTimerM2Sa' protocmd='setaddr'>
+			<addr>3028</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit M2 Samstag</description>
+		</command>
+		<command name='setTimerM2So' protocmd='setaddr'>
+			<addr>3030</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit M2 Sonntag</description>
+		</command>
+
+		<!-- WARMWASSERZEITEN -->
+
+		<command name='getTimerWWMo' protocmd='getaddr'>
+			<addr>2100</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit Warmwasser Montag</description>
+		</command>
+		<command name='getTimerWWDi' protocmd='getaddr'>
+			<addr>2108</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit Warmwasser Dienstag </description>
+		</command>
+		<command name='getTimerWWMi' protocmd='getaddr'>
+			<addr>2110</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit Warmwasser Mittwoch</description>
+		</command>
+		<command name='getTimerWWDo' protocmd='getaddr'>
+			<addr>2118</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit Warmwasser Donnerstag</description>
+		</command>
+		<command name='getTimerWWFr' protocmd='getaddr'>
+			<addr>2120</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit Warmwasser Freitag</description>
+		</command>
+		<command name='getTimerWWSa' protocmd='getaddr'>
+			<addr>2128</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit Warmwasser Samstag</description>
+		</command>
+		<command name='getTimerWWSo' protocmd='getaddr'>
+			<addr>2130</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit Warmwasser Sonntag</description>
+		</command>
+		<command name='setTimerWWMo' protocmd='setaddr'>
+			<addr>2100</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit Warmwasser Montag</description>
+		</command>
+		<command name='setTimerWWDi' protocmd='setaddr'>
+			<addr>2108</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit Warmwasser Dienstag</description>
+		</command>
+		<command name='setTimerWWMi' protocmd='setaddr'>
+			<addr>2110</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit Warmwasser Mittwoch</description>
+		</command>
+		<command name='setTimerWWDo' protocmd='setaddr'>
+			<addr>2118</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit Warmwasser Donnerstag</description>
+		</command>
+		<command name='setTimerWWFr' protocmd='setaddr'>
+			<addr>2120</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit Warmwasser Freitag</description>
+		</command>
+		<command name='setTimerWWSa' protocmd='setaddr'>
+			<addr>2128</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit Warmwasser Samstag</description>
+		</command>
+		<command name='setTimerWWSo' protocmd='setaddr'>
+			<addr>2130</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit Warmwasser Sonntag</description>
+		</command>
+
+		<!-- ZIRKULATIONSZEITEN -->
+
+		<command name='getTimerZirkuMo' protocmd='getaddr'>
+			<addr>2200</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit Zirkulationspumpe Montag</description>
+		</command>
+		<command name='getTimerZirkuDi' protocmd='getaddr'>
+			<addr>2208</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit Zirkulationspumpe Dienstag</description>
+		</command>
+		<command name='getTimerZirkuMi' protocmd='getaddr'>
+			<addr>2210</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit Zirkulationspumpe Mittwoch</description>
+		</command>
+		<command name='getTimerZirkuDo' protocmd='getaddr'>
+			<addr>2218</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit Zirkulationspumpe Donnerstag</description>
+		</command>
+		<command name='getTimerZirkuFr' protocmd='getaddr'>
+			<addr>2220</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit Zirkulationspumpe Freitag</description>
+		</command>
+		<command name='getTimerZirkuSa' protocmd='getaddr'>
+			<addr>2228</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit Zirkulationspumpe Samstag</description>
+		</command>
+		<command name='getTimerZirkuSo' protocmd='getaddr'>
+			<addr>2230</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Lese Schaltzeit Zirkulationspumpe Sonntag</description>
+		</command>
+		<command name='setTimerZirkuMo' protocmd='setaddr'>
+			<addr>2200</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Sete Schaltzeit Zirkulationspumpe Montag</description>
+		</command>
+		<command name='setTimerZirkuDi' protocmd='setaddr'>
+			<addr>2208</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit Zirkulationspumpe Dienstag</description>
+		</command>
+		<command name='setTimerZirkuMi' protocmd='setaddr'>
+			<addr>2210</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit Zirkulationspumpe Mittwoch</description>
+		</command>
+		<command name='setTimerZirkuDo' protocmd='setaddr'>
+			<addr>2218</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit Zirkulationspumpe Donnerstag</description>
+		</command>
+		<command name='setTimerZirkuFr' protocmd='setaddr'>
+			<addr>2220</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit Zirkulationspumpe Freitag</description>
+		</command>
+		<command name='setTimerZirkuSa' protocmd='setaddr'>
+			<addr>2228</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit Zirkulationspumpe Samstag</description>
+		</command>
+		<command name='setTimerZirkuSo' protocmd='setaddr'>
+			<addr>2230</addr>
+			<len>8</len>
+			<unit>CT</unit>
+			<description>Setze Schaltzeit Zirkulationspumpe Sonntag</description>
+		</command>
+
+		<!-- BETRIEBSARTEN -->
+
+		<command name='getBetriebArtM1' protocmd='getaddr'>
+			<addr>2301</addr>
+			<len>1</len>
+			<unit>BA</unit>
+			<description>Lese Betriebsart M1</description>
+		</command>
+		<command name="setBetriebArtM1" protocmd="setaddr">
+                        <addr>2301</addr>
+                        <len>1</len>
+                        <unit>BA</unit>
+                        <description>Setze Betriebsart M1</description>
+                </command>
+		<command name='getBetriebArtM2' protocmd='getaddr'>
+			<addr>3301</addr>
+			<len>1</len>
+			<unit>BA</unit>
+			<description>Lese Betriebsart M2</description>
+		</command>
+
+		<!-- SPARBETRIEB -->
+
+		<command name='getBetriebSparM1' protocmd='getaddr'>
+			<addr>2302</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Lese Sparbetrieb M1</description>
+		</command>
+		<command name='getBetriebSparM2' protocmd='getaddr'>
+			<addr>3302</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Lese Sparbetrieb M2</description>
+		</command>
+
+		<!-- PARTYBETRIEB -->
+
+		<command name='getBetriebPartyM1' protocmd='getaddr'>
+			<addr>2303</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Lese Partybetrieb M1</description>
+		</command>
+		<command name='setBetriebPartyM1' protocmd='setaddr'>
+			<addr>2303</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Setze Partybetrieb M1</description>
+		</command>
+		<command name='getBetriebPartyM2' protocmd='getaddr'>
+			<addr>3303</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Lese Partybetrieb M2</description>
+		</command>
+		<command name='setBetriebPartyM2' protocmd='setaddr'>
+			<addr>3303</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Setze Partybetrieb M2</description>
+		</command>
+		<command name='getTempPartyM1' protocmd='getaddr'>
+			<addr>2308</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Lese Solltemperatur Partybetrieb M1 in °C</description>
+		</command>
+		<command name='setTempPartyM1' protocmd='setaddr'>
+			<addr>2308</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Setze Warmwassersolltemperatur Partybetrieb M1 in °C</description>
+		</command>
+		<command name='getTempPartyM2' protocmd='getaddr'>
+			<addr>3308</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Lese Solltemperatur Partybetrieb M2 in °C</description>
+		</command>
+		<command name='setTempPartyM2' protocmd='setaddr'>
+			<addr>3308</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Setze Solltemperatur Partybetrieb M2 in °C</description>
+		</command>
+
+		<!-- EXTERNES SPERREN und ANFORDERN -->
+
+		<command name='getExtSperren' protocmd='getaddr'>
+			<addr>0A81</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Lese externes Sperren</description>
+		</command>
+		<command name='getExtAnforderung' protocmd='getaddr'>
+			<addr>0A80</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Lese externe Anforderung</description>
+		</command>
+
+
+		<!-- FROSTSCHUTZ -->
+
+		<command name='getStatusFrostM1' protocmd='getaddr'>
+			<addr>2500</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Lese Status Frostwarnung M1</description>
+		</command>
+		<command name='getStatusFrostM2' protocmd='getaddr'>
+			<addr>3500</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Lese Status Frostwarnung M2</description>
+		</command>
+
+		<!-- STOERUNG -->
+
+		<command name='getStatusStoerung' protocmd='getaddr'>
+			<addr>0A82</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Lese Status Sammelstörung</description>
+		</command>
+		<command name='getError0' protocmd='getaddr'>
+			<addr>7507</addr>
+			<len>9</len>
+			<unit>ES</unit>
+			<description>Lese Fehlerübersicht Eintrag 1</description>
+		</command>
+		<command name='getError1' protocmd='getaddr'>
+			<addr>7510</addr>
+			<len>9</len>
+			<unit>ES</unit>
+			<description>Lese Fehlerübersicht Eintrag 2</description>
+		</command>
+		<command name='getError2' protocmd='getaddr'>
+			<addr>7519</addr>
+			<len>9</len>
+			<unit>ES</unit>
+			<description>Lese Fehlerübersicht Eintrag 3</description>
+		</command>
+		<command name='getError3' protocmd='getaddr'>
+			<addr>7522</addr>
+			<len>9</len>
+			<unit>ES</unit>
+			<description>Lese Fehlerübersicht Eintrag 4</description>
+		</command>
+		<command name='getError4' protocmd='getaddr'>
+			<addr>752B</addr>
+			<len>9</len>
+			<unit>ES</unit>
+			<description>Lese Fehlerübersicht Eintrag 5</description>
+		</command>
+		<command name='getError5' protocmd='getaddr'>
+			<addr>7534</addr>
+			<len>9</len>
+			<unit>ES</unit>
+			<description>Lese Fehlerübersicht Eintrag 6</description>
+		</command>
+		<command name='getError6' protocmd='getaddr'>
+			<addr>753D</addr>
+			<len>9</len>
+			<unit>ES</unit>
+			<description>Lese Fehlerübersicht Eintrag 7</description>
+		</command>
+		<command name='getError7' protocmd='getaddr'>
+			<addr>7546</addr>
+			<len>9</len>
+			<unit>ES</unit>
+			<description>Lese Fehlerübersicht Eintrag 8</description>
+		</command>
+		<command name='getError8' protocmd='getaddr'>
+			<addr>754F</addr>
+			<len>9</len>
+			<unit>ES</unit>
+			<description>Lese Fehlerübersicht Eintrag 9</description>
+		</command>
+		<command name='getError9' protocmd='getaddr'>
+			<addr>7558</addr>
+			<len>9</len>
+			<unit>ES</unit>
+			<description>Lese Fehlerübersicht Eintrag 10</description>
+		</command>
+
+		<!-- SYSTEMZEIT -->
+
+		<command name='getSystemTime' protocmd='getaddr'>
+			<addr>088E</addr>
+			<len>8</len>
+			<unit>TI</unit>
+			<description>Lese Systemzeit</description>
+		</command>
+		<command name='setSystemTime' protocmd='setaddr'>
+			<addr>088E</addr>
+			<len>8</len>
+			<unit>TI</unit>
+			<description>Setze Systemzeit</description>
+		</command>
+
+		<!-- KONFIGURATION UND SETZEN -->
+
+		<command name='getKA5' protocmd='getaddr'>
+			<addr>27A5</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Lese Funktion Heizkreispumpenlogik</description>
+		</command>
+		<command name='setKA5' protocmd='setaddr'>
+			<addr>27A5</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Setze Funktion Heizkreispumpenlogik</description>
+		</command>
+		<command name='getKA5M2' protocmd='getaddr'>
+			<addr>37A5</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Lese Funktion Heizkreispumpenlogik M2</description>
+		</command>
+		<command name='setKA5M2' protocmd='setaddr'>
+			<addr>37A5</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Setze Funktion Heizkreispumpenlogik M2</description>
+		</command>
+		<command name='getKA5M3' protocmd='getaddr'>
+			<addr>47A5</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Lese Funktion Heizkreispumpenlogik M3</description>
+		</command>
+		<command name='setKA5M3' protocmd='setaddr'>
+			<addr>47A5</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Setze Funktion Heizkreispumpenlogik M3</description>
+		</command>
+		<command name='getKA6' protocmd='getaddr'>
+			<addr>27A6</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Lese Sommersparschaltung</description>
+		</command>
+		<command name='setKA6' protocmd='setaddr'>
+			<addr>27A6</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Setze Sommersparschaltung</description>
+		</command>
+		<command name='getKA6M2' protocmd='getaddr'>
+			<addr>37A6</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Lese Sommersparschaltung M2</description>
+		</command>
+		<command name='setKA6M2' protocmd='setaddr'>
+			<addr>37A6</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Setze Sommersparschaltung M2</description>
+		</command>
+		<command name='getKA6M3' protocmd='getaddr'>
+			<addr>47A6</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Lese Sommersparschaltung M3</description>
+		</command>
+		<command name='setKA6M3' protocmd='setaddr'>
+			<addr>47A6</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Setze Sommersparschaltung M3</description>
+		</command>
+
+		<!-- AUSWIRKUNG MISCHER AUF EXTERNE PUMPE -->
+
+		<command name='getKonfiWirkung_aufPumpe' protocmd='getaddr'>
+			<addr>37A8</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Lese Einfluss Mischer auf interne Umwälzpumpe</description>
+		</command>
+		<command name='setKonfiWirkung_aufPumpe' protocmd='setaddr'>
+			<addr>37A8</addr>
+			<len>1</len>
+			<unit>ST</unit>
+			<description>Setze Einfluss Mischer auf interne Umwälzpumpe</description>
+		</command>
+		<command name='getKA3_KonfiFrostgrenzeM1_GWG' protocmd='getaddr'>
+			<addr>27A3</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Lese eingestellte Frostgrenze M1</description>
+		</command>
+		<command name='setKA3_KonfiFrostgrenzeM1_GWG' protocmd='setaddr'>
+			<addr>27A3</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Setze Frostgrenze M1</description>
+		</command>
+		<command name='getKA3_KonfiFrostgrenzeM2_GWG' protocmd='getaddr'>
+			<addr>37A3</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Lese eingestellte Frostgrenze M2</description>
+		</command>
+		<command name='setKA3_KonfiFrostgrenzeM2_GWG' protocmd='setaddr'>
+			<addr>37A3</addr>
+			<len>1</len>
+			<unit>UTI</unit>
+			<description>Setze Frostgrenze M2</description>
+		</command>
+		<command name='setPumpeStatusZirku' protocmd='setaddr'>
+			<addr>0846</addr>
+			<len>1</len>
+			<unit>RT</unit>
+			<description>Setze Status Zirkulationspumpe</description>
+		</command>
+
+		<!-- GERAETEDATEN -->
+
+		<command name='getDevType' protocmd='getaddr'>
+			<addr>00F8</addr>
+			<len>8</len>
+			<unit>DT</unit>
+			<description>Lese Anlagentyp</description>
+		</command>
+		<command name='getCtrlId' protocmd='getaddr'>
+			<addr>00F9</addr>
+			<len>7</len>
+			<unit>DT</unit>
+			<description>Lese Reglerkennung</description>
+		</command>
+		<command name='getInventory' protocmd='getaddr'>
+			<addr>08E0</addr>
+			<len>7</len>
+			<unit>SN</unit>
+			<description>Lese Sachnummer</description>
+		</command>
+		<command name='getInvCodePlug' protocmd='getaddr'>
+			<addr>1010</addr>
+			<len>7</len>
+			<unit>SN</unit>
+			<description>Lese Sachnummer Codierstecker</description>
+		</command>
+		<command name='getPanelSWIndex' protocmd='getaddr'>
+			<addr>7330</addr>
+			<len>8</len>
+			<unit>DT</unit>
+			<description>Lese Bedienteil SW-Index</description>
+		</command>
+		<command name='getKsCardType' protocmd='getaddr'>
+			<addr>7656</addr>
+			<len>4</len>
+			<unit>DT</unit>
+			<description>Lese KS Kartentyp</description>
+		</command>
+		<command name='getAnlagenschema' protocmd='getaddr'>
+			<addr>7700</addr>
+			<len>2</len>
+			<unit>ST</unit>
+			<description>Lese Anlagenschema</description>
+		</command>
+		<command name='getUmschaltventil' protocmd='getaddr'>
+			<addr>0A10</addr>
+			<len>1</len>
+			<unit>USV</unit>
+			<description>Lese Status Umschaltventil Warmwasser/Heizen</description>
+		</command>
+		<command name='setUmschaltventil' protocmd='setaddr'>
+			<addr>0A10</addr>
+			<len>1</len>
+			<unit>USV</unit>
+			<description>Setze Status Umschaltventil Warnwasser/Heizen</description>
+		</command>
+	</commands>
+</vito>
